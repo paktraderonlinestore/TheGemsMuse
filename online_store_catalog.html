@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazhar's Crafts | Handmade & Unique Goods</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+    
+    body {
+        font-family: 'Outfit', sans-serif;
+        scroll-behavior: smooth;
+    }
+    
+    .heading-font {
+        font-family: 'Playfair+Display', serif;
+    }
+    
+    .hero-gradient {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    }
+    
+    .product-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .product-card:hover {
+        transform: translateY(-8px);
+    }
+    
+    .shop-btn {
+        transition: all 0.2s ease;
+    }
+    
+    .shop-btn:hover {
+        transform: scale(1.05);
+    }
+    
+    .nav-link {
+        position: relative;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 50%;
+        background: #f59e0b;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- Header -->
+<header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 md:h-20">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-gem text-white text-lg"></i>
+                </div>
+                <span class="heading-font text-2xl font-bold text-slate-900">Mazhar's Crafts</span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link text-slate-700 hover:text-amber-600 font-medium">Home</a>
+                <a href="#catalog" class="nav-link text-slate-700 hover:text-amber-600 font-medium">Catalog</a>
+                <a href="#about" class="nav-link text-slate-700 hover:text-amber-600 font-medium">About</a>
+                <a href="#contact" class="nav-link text-slate-700 hover:text-amber-600 font-medium">Contact</a>
+                <a href="https://etsy.com" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-lg font-semibold transition-all">
+                    Shop on Etsy
+                </a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-700 text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+        <div class="px-4 py-4 space-y-3">
+            <a href="#home" class="block py-2 text-slate-700 hover:text-amber-600 font-medium">Home</a>
+            <a href="#catalog" class="block py-2 text-slate-700 hover:text-amber-600 font-medium">Catalog</a>
+            <a href="#about" class="block py-2 text-slate-700 hover:text-amber-600 font-medium">About</a>
+            <a href="#contact" class="block py-2 text-slate-700 hover:text-amber-600 font-medium">Contact</a>
+            <a href="https://etsy.com" target="_blank" class="block bg-amber-500 text-white text-center px-5 py-2.5 rounded-lg font-semibold">
+                Shop on Etsy
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero-gradient pt-24 md:pt-32 pb-16 md:pb-24 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="animate-fade-in-up">
+                <span class="inline-block bg-amber-500/20 text-amber-300 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                    Handcrafted With Love
+                </span>
+                <h1 class="heading-font text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Unique Handmade Treasures For Your Home
+                </h1>
+                <p class="text-slate-300 text-lg mb-8 leading-relaxed max-w-xl">
+                    Discover our carefully curated collection of handcrafted items. Each piece tells a story and brings warmth to your space. Shop directly on your favorite platform.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#catalog" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3.5 rounded-lg font-semibold transition-all shadow-lg shadow-amber-500/30">
+                        Browse Catalog <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#about" class="glass-effect hover:bg-white/20 px-6 py-3.5 rounded-lg font-semibold transition-all">
+                        Our Story
+                    </a>
+                </div>
+                <div class="flex items-center gap-6 mt-10">
+                    <div class="flex -space-x-2">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="Customer" class="w-10 h-10 rounded-full border-2 border-slate-700">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Customer" class="w-10 h-10 rounded-full border-2 border-slate-700">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&h=100&fit=crop" alt="Customer" class="w-10 h-10 rounded-full border-2 border-slate-700">
+                    </div>
+                    <div>
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-300">500+ Happy Customers</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative hidden lg:block">
+                <div class="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-transparent rounded-3xl blur-3xl"></div>
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&h=700&fit=crop" alt="Handmade crafts" class="relative rounded-3xl shadow-2xl w-full h-[600px] object-cover">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Shop Platforms Banner -->
+<section class="bg-white py-8 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-slate-600 mb-6 font-medium">Shop With Us On Your Favorite Platform</p>
+        <div class="flex flex-wrap justify-center items-center gap-6 md:gap-12">
+            <a href="https://etsy.com" target="_blank" class="shop-btn flex items-center gap-3 px-6 py-3 bg-orange-50 hover:bg-orange-100 rounded-xl border border-orange-200">
+                <i class="fa-brands fa-etsy text-2xl text-orange-600"></i>
+                <span class="font-semibold text-slate-800">Etsy Shop</span>
+            </a>
+            <a href="https://facebook.com" target="_blank" class="shop-btn flex items-center gap-3 px-6 py-3 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200">
+                <i class="fa-brands fa-facebook text-2xl text-blue-600"></i>
+                <span class="font-semibold text-slate-800">Facebook Shop</span>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="shop-btn flex items-center gap-3 px-6 py-3 bg-pink-50 hover:bg-pink-100 rounded-xl border border-pink-200">
+                <i class="fa-brands fa-instagram text-2xl text-pink-600"></i>
+                <span class="font-semibold text-slate-800">Instagram Shop</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Catalog Section -->
+<section id="catalog" class="py-16 md:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Featured Products</span>
+            <h2 class="heading-font text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mt-3 mb-4">Our Product Catalog</h2>
+            <p class="text-slate-600 text-lg">Browse our handmade collection. Click any product to purchase on Etsy, Facebook, or Instagram.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button class="filter-btn active bg-slate-900 text-white px-5 py-2 rounded-lg font-medium" data-filter="all">All Items</button>
+            <button class="filter-btn bg-white text-slate-700 hover:bg-slate-100 px-5 py-2 rounded-lg font-medium border border-slate-200" data-filter="decor">Home Decor</button>
+            <button class="filter-btn bg-white text-slate-700 hover:bg-slate-100 px-5 py-2 rounded-lg font-medium border border-slate-200" data-filter="jewelry">Jewelry</button>
+            <button class="filter-btn bg-white text-slate-700 hover:bg-slate-100 px-5 py-2 rounded-lg font-medium border border-slate-200" data-filter="gifts">Gifts</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+            <!-- Products will be inserted by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">About Us</span>
+                <h2 class="heading-font text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mt-3 mb-6">Crafting Stories, One Piece at a Time</h2>
+                <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+                    Welcome to Mazhar's Crafts, where passion meets craftsmanship. Founded in 2020, we specialize in creating unique, handmade items that add character and warmth to your everyday life.
+                </p>
+                <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+                    Each product is carefully handcrafted using sustainable materials and traditional techniques passed down through generations. We believe in quality over quantity and take pride in every piece we create.
+                </p>
+                <div class="grid grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <div class="text-3xl font-bold text-amber-600 mb-1">500+</div>
+                        <div class="text-slate-600 text-sm">Happy Customers</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-amber-600 mb-1">100%</div>
+                        <div class="text-slate-600 text-sm">Handmade</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-amber-600 mb-1">4.9★</div>
+                        <div class="text-slate-600 text-sm">Average Rating</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://instagram.com" target="_blank" class="flex items-center gap-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white px-5 py-3 rounded-lg font-semibold">
+                        <i class="fa-brands fa-instagram text-xl"></i> Follow Us
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-lg font-semibold">
+                        <i class="fa-brands fa-facebook text-xl"></i> Like Our Page
+                    </a>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=400&h=500&fit=crop" alt="Crafting process" class="rounded-2xl shadow-lg w-full h-64 md:h-80 object-cover">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400&h=500&fit=crop" alt="Finished product" class="rounded-2xl shadow-lg w-full h-64 md:h-80 object-cover mt-8">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-16 md:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+            <h2 class="heading-font text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mt-3 mb-4">We'd Love to Hear From You</h2>
+            <p class="text-slate-600 text-lg">Have a question about our products or want a custom order? Send us a message!</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-envelope text-amber-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Email Us</h3>
+                    <p class="text-slate-600 text-sm mb-3">We'll respond within 24 hours</p>
+                    <a href="mailto:hello@mazharscrafts.com" class="text-amber-600 font-medium">hello@mazharscrafts.com</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-comments text-amber-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Social Media</h3>
+                    <p class="text-slate-600 text-sm mb-3">DM us for quick questions</p>
+                    <div class="flex gap-3">
+                        <a href="https://instagram.com" target="_blank" class="text-slate-600 hover:text-pink-600 text-xl"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="text-slate-600 hover:text-blue-600 text-xl"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://etsy.com" target="_blank" class="text-slate-600 hover:text-orange-600 text-xl"><i class="fa-brands fa-etsy"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-3">
+                <form id="contact-form" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                    <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-2">Your Name</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label for="subject" class="block text-sm font-medium text-slate-700 mb-2">Subject</label>
+                        <input type="text" id="subject" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-slate-700 mb-2">Message</label>
+                        <textarea id="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 rounded-lg font-semibold transition-all">
+                        Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                    </button>
+                    <p id="form-message" class="mt-4 text-center text-sm hidden"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-gem text-white text-lg"></i>
+                    </div>
+                    <span class="heading-font text-2xl font-bold text-white">Mazhar's Crafts</span>
+                </div>
+                <p class="text-slate-400 mb-6 max-w-md">Creating unique, handmade treasures that bring joy and beauty to your everyday life. Every piece tells a story.</p>
+                <div class="flex gap-4">
+                    <a href="https://instagram.com" target="_blank" class="w-10 h-10 bg-slate-800 hover:bg-pink-600 rounded-lg flex items-center justify-center transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a href="https://etsy.com" target="_blank" class="w-10 h-10 bg-slate-800 hover:bg-orange-600 rounded-lg flex items-center justify-center transition">
+                        <i class="fa-brands fa-etsy"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="hover:text-amber-500 transition">Home</a></li>
+                    <li><a href="#catalog" class="hover:text-amber-500 transition">Catalog</a></li>
+                    <li><a href="#about" class="hover:text-amber-500 transition">About Us</a></li>
+                    <li><a href="#contact" class="hover:text-amber-500 transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4">Shop Now</h4>
+                <ul class="space-y-2">
+                    <li><a href="https://etsy.com" target="_blank" class="hover:text-amber-500 transition">Etsy Shop</a></li>
+                    <li><a href="https://facebook.com" target="_blank" class="hover:text-amber-500 transition">Facebook Shop</a></li>
+                    <li><a href="https://instagram.com" target="_blank" class="hover:text-amber-500 transition">Instagram Shop</a></li>
+                    <li><a href="#contact" class="hover:text-amber-500 transition">Custom Orders</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
+            <p>&copy; 2024 Mazhar's Crafts. All rights reserved. | Handmade with <i class="fa-solid fa-heart text-red-500"></i></p>
+        </div>
+    </div>
+</footer>
+
+<!-- Product Modal -->
+<div id="product-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+        <div id="modal-content" class="relative"></div>
+    </div>
+</div>
+
+<script>
+    // Product Data - Replace with your actual products
+    const products = [
+        {
+            id: 1,
+            name: "Handwoven Macrame Wall Hanging",
+            category: "decor",
+            price: 49.99,
+            image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&h=600&fit=crop",
+            description: "Beautiful handwoven macrame wall hanging made with 100% cotton rope. Perfect for boho home decor.",
+            etsy: "https://etsy.com/listing/example1",
+            facebook: "https://facebook.com/shop/example1",
+            instagram: "https://instagram.com/shop/example1"
+        },
+        {
+            id: 2,
+            name: "Ceramic Jewelry Dish",
+            category: "jewelry",
+            price: 24.99,
+            image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&h=600&fit=crop",
+            description: "Hand-painted ceramic dish perfect for storing rings, earrings, and small treasures.",
+            etsy: "https://etsy.com/listing/example2",
+            facebook: "https://facebook.com/shop/example2",
+            instagram: "https://instagram.com/shop/example2"
+        },
+        {
+            id: 3,
+            name: "Beaded Statement Necklace",
+            category: "jewelry",
+            price: 34.99,
+            image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=600&fit=crop",
+            description: "Stunning handmade beaded necklace with natural stones. Each piece is unique.",
+            etsy: "https://etsy.com/listing/example3",
+            facebook: "https://facebook.com/shop/example3",
+            instagram: "https://instagram.com/shop/example3"
+        },
+        {
+            id: 4,
+            name: "Personalized Wood Sign",
+            category: "gifts",
+            price: 39.99,
+            image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=600&h=600&fit=crop",
+            description: "Custom wooden sign with your family name or favorite quote. Perfect housewarming gift.",
+            etsy: "https://etsy.com/listing/example4",
+            facebook: "https://facebook.com/shop/example4",
+            instagram: "https://instagram.com/shop/example4"
+        },
+        {
+            id: 5,
+            name: "Knitted Throw Blanket",
+            category: "decor",
+            price: 69.99,
+            image: "https://images.unsplash.com/photo-1638913662252-70efce1e60a7?w=600&h=600&fit=crop",
+            description: "Chunky knit throw blanket made from premium cotton. Cozy and stylish for any room.",
+            etsy: "https://etsy.com/listing/example5",
+            facebook: "https://facebook.com/shop/example5",
+            instagram: "https://instagram.com/shop/example5"
+        },
+        {
+            id: 6,
+            name: "Soy Wax Candle Set",
+            category: "gifts",
+            price: 29.99,
+            image: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=600&h=600&fit=crop",
+            description: "Set of 3 hand-poured soy wax candles with essential oils. Lavender, vanilla, and eucalyptus scents.",
+            etsy: "https://etsy.com/listing/example6",
+            facebook: "https://facebook.com/shop/example6",
+            instagram: "https://instagram.com/shop/example6"
+        },
+        {
+            id: 7,
+            name: "Terracotta Plant Pot",
+            category: "decor",
+            price: 19.99,
+            image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&h=600&fit=crop",
+            description: "Hand-painted terracotta pot with drainage hole. Perfect for succulents and small plants.",
+            etsy: "https://etsy.com/listing/example7",
+            facebook: "https://facebook.com/shop/example7",
+            instagram: "https://instagram.com/shop/example7"
+        },
+        {
+            id: 8,
+            name: "Leather Bracelet Set",
+            category: "jewelry",
+            price: 27.99,
+            image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=600&fit=crop",
+            description: "Set of 3 adjustable leather bracelets with brass accents. Unisex design.",
+            etsy: "https://etsy.com/listing/example8",
+            facebook: "https://facebook.com/shop/example8",
+            instagram: "https://instagram.com/shop/example8"
+        }
+    ];
+
+    // Render Products
+    function renderProducts(filter = 'all') {
+        const grid = document.getElementById('product-grid');
+        const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+        
+        grid.innerHTML = filtered.map(product => `
+            <div class="product-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
+                <div class="aspect-square overflow-hidden bg-slate-100">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                    <span class="text-xs font-semibold text-amber-600 uppercase">${product.category}</span>
+                    <h3 class="font-semibold text-slate-900 mt-1 mb-2 line-clamp-2">${product.name}</h3>
+                    <p class="text-slate-600 text-sm mb-3 line-clamp-2">${product.description}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xl font-bold text-slate-900">$${product.price}</span>
+                        <button class="text-amber-600 hover:text-amber-700 font-semibold text-sm">
+                            View <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Filter Products
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'bg-slate-900', 'text-white');
+                b.classList.add('bg-white', 'text-slate-700');
+            });
+            this.classList.add('active', 'bg-slate-900', 'text-white');
+            this.classList.remove('bg-white', 'text-slate-700');
+            renderProducts(this.dataset.filter);
+        });
+    });
+
+    // Product Modal
+    function openProductModal(id) {
+        const product = products.find(p => p.id === id);
+        const modal = document.getElementById('product-modal');
+        const content = document.getElementById('modal-content');
+        
+        content.innerHTML = `
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-slate-100 z-10">
+                <i class="fa-solid fa-times text-slate-600"></i>
+            </button>
+            <div class="grid md:grid-cols-2 gap-0">
+                <div class="aspect-square bg-slate-100">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 md:p-8">
+                    <span class="text-xs font-semibold text-amber-600 uppercase">${product.category}</span>
+                    <h3 class="heading-font text-2xl md:text-3xl font-bold text-slate-900 mt-2 mb-3">${product.name}</h3>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm text-slate-600">(48 reviews)</span>
+                    </div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">${product.description}</p>
+                    <div class="text-3xl font-bold text-slate-900 mb-6">$${product.price}</div>
+                    <div class="space-y-3">
+                        <p class="text-sm font-semibold text-slate-700 mb-2">Buy on your favorite platform:</p>
+                        <a href="${product.etsy}" target="_blank" class="flex items-center justify-center gap-3 w-full bg-orange-500 hover:bg-orange-600 text-white py-3.5 rounded-lg font-semibold transition">
+                            <i class="fa-brands fa-etsy text-xl"></i> Buy on Etsy
+                        </a>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="${product.facebook}" target="_blank" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">
+                                <i class="fa-brands fa-facebook"></i> Facebook
+                            </a>
+                            <a href="${product.instagram}" target="_blank" class="flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition">
+                                <i class="fa-brands fa-instagram"></i> Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+        document.getElementById('product-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('product-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeProductModal();
+    });
+
+    // Mobile Menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        const menu = document.getElementById('mobile-menu');
+        const icon = this.querySelector('i');
+        menu.classList.toggle('hidden');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('mobile-menu-btn').querySelector('i').classList.add('fa-bars');
+            document.getElementById('mobile-menu-btn').querySelector('i').classList.remove('fa-times');
+        });
+    });
+
+    // Contact Form
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const msg = document.getElementById('form-message');
+        msg.textContent = 'Thank you! Your message has been sent. We\'ll get back to you soon.';
+        msg.classList.remove('hidden', 'text-red-600');
+        msg.classList.add('text-green-600');
+        this.reset();
+        setTimeout(() => msg.classList.add('hidden'), 5000);
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('header');
+        if (window.scrollY > 50) {
+            header.classList.add('shadow-md');
+        } else {
+            header.classList.remove('shadow-md');
+        }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const headerOffset = 80;
+                const elementPosition = target.offsetTop;
+                const offsetPosition = elementPosition - headerOffset;
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Initialize
+    renderProducts();
+</script>
+
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
